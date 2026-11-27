@@ -102,3 +102,41 @@
   Call the renderFooter function to populate the footer in the page
 
 */
+function renderFooter() {
+  const footer = document.getElementById("footer");
+  if (!footer) return;
+
+  footer.innerHTML = `
+    <footer class="footer">
+      <div class="footer-branding">
+        <img src="/assets/images/logo/logo.png" alt="Clinic Logo" width="32" height="32" />
+        <p>&copy; Copyright 2026 Clinic Management System. All rights reserved.</p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <a href="#about">About</a>
+          <a href="#careers">Careers</a>
+          <a href="#press">Press</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <a href="#account">Account</a>
+          <a href="#help-center">Help Center</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Legals</h4>
+          <a href="#terms">Terms</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#licensing">Licensing</a>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+renderFooter();

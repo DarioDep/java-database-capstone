@@ -123,3 +123,144 @@
   16. **Render the Header**: Finally, the `renderHeader()` function is called to initialize the header rendering process when the page loads.
 */
    
+function renderHeader() {
+  const headerDiv = document.getElementById("header");
+  if (!headerDiv) return;
+
+  if (window.location.pathname.endsWith("/")) {
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("token");
+    headerDiv.innerHTML = "";
+    return;
+  }
+
+  const role = localStorage.getItem("userRole");
+  const token = localStorage.getItem("token");
+
+  if ((role === "loggedPatient" || role === "admin" || role === "doctor") && !token) {
+    localStorage.removeItem("userRole");
+    alert("Session expired or invalid login. Please log in again.");
+    window.location.href = "/";
+    return;
+  }
+
+  let headerContent = `
+    <div class="header">
+      <div class="logo">
+        <img src="/assets/images/logo/logo.png" alt="Clinic Logo" width="36" height="36" />
+        <span>Clinic Management System</span>
+      </div>
+      <nav class="nav-items">
+  `;
+
+  if (role === "admin") {
+    headerContent += `
+      <button id="addDocBtn" type="button" class="adminBtn">Add Doctor</button>
+      <a href="#" id="logoutLink">Logout</a>
+    `;
+  } else if (role === "doctor") {
+    headerContent += `
+      <button id="doctorHomeBtn" type="button" class="dashboard-btn">Home</button>
+      <a href="#" id="logoutLink">Logout</a>
+    `;
+  } else if (role === "patient") {
+    headerContent += `
+      <button id="patientLoginBtn" type="button" class="dashboard-btn">Login</button>
+      <button id="patientSignupBtn" type="button" class="dashboard-btn">Sign Up</button>
+    `;
+  } else if (role === "loggedPatient") {
+    headerContent += `
+      <button id="loggedPatientHomeBtn" type="button" class="dashboard-btn">Home</button>
+      <button id="patientAppointmentsBtn" type="button" class="dashboard-btn">Appointments</button>
+      <a href="#" id="patientLogoutLink">Logout</a>
+    `;
+  }
+
+  headerContent += `
+      </nav>
+    </div>
+  `;
+
+  headerDiv.innerHTML = headerContent;
+  attachHeaderButtonListeners();
+}
+
+function attachHeaderButtonListeners() {
+  const addDocBtn = document.getElementById("addDocBtn");
+  if (addDocBtn) {
+    addDocBtn.addEventListener("click", () => {
+      if (typeof openModal === "function") {
+        openModal("addDoctor");
+      }
+    });
+  }
+
+  const doctorHomeBtn = document.getElementById("doctorHomeBtn");
+  if (doctorHomeBtn) {
+    doctorHomeBtn.addEventListener("click", () => {
+      window.location.href = "/doctorDashboard";
+    });
+  }
+
+  const patientLoginBtn = document.getElementById("patientLoginBtn");
+  if (patientLoginBtn) {
+    patientLoginBtn.addEventListener("click", () => {
+      if (typeof openModal === "function") {
+        openModal("patientLogin");
+      }
+    });
+  }
+
+  const patientSignupBtn = document.getElementById("patientSignupBtn");
+  if (patientSignupBtn) {
+    patientSignupBtn.addEventListener("click", () => {
+      if (typeof openModal === "function") {
+        openModal("patientSignup");
+      }
+    });
+  }
+
+  const loggedPatientHomeBtn = document.getElementById("loggedPatientHomeBtn");
+  if (loggedPatientHomeBtn) {
+    loggedPatientHomeBtn.addEventListener("click", () => {
+      window.location.href = "/pages/loggedPatientDashboard.html";
+    });
+  }
+
+  const patientAppointmentsBtn = document.getElementById("patientAppointmentsBtn");
+  if (patientAppointmentsBtn) {
+    patientAppointmentsBtn.addEventListener("click", () => {
+      window.location.href = "/pages/patientAppointments.html";
+    });
+  }
+
+  const logoutLink = document.getElementById("logoutLink");
+  if (logoutLink) {
+    logoutLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      logout();
+    });
+  }
+
+  const patientLogoutLink = document.getElementById("patientLogoutLink");
+  if (patientLogoutLink) {
+    patientLogoutLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      logoutPatient();
+    });
+  }
+}
+
+function logout() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userRole");
+  window.location.href = "/";
+}
+
+function logoutPatient() {
+  localStorage.removeItem("token");
+  localStorage.setItem("userRole", "patient");
+  window.location.href = "/pages/patientDashboard.html";
+}
+
+renderHeader();

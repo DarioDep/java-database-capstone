@@ -39,3 +39,84 @@ Import the overlay function for booking appointments from loggedPatient.js
   Append doctor info and action buttons to the car
   Return the complete doctor card element
 */
+
+import { deleteDoctor } from "../services/doctorServices.js";
+import { getPatientData } from "../services/patientServices.js";
+
+export function createDoctorCard(doctor) {
+  const card = document.createElement("div");
+  card.classList.add("doctor-card");
+
+  const role = localStorage.getItem("userRole");
+
+  const infoDiv = document.createElement("div");
+  infoDiv.classList.add("doctor-info");
+
+  const name = document.createElement("h3");
+  name.textContent = doctor.name || "";
+
+  const specialization = document.createElement("p");
+  specialization.textContent = `Specialty: ${doctor.specialization || doctor.specialty || ""}`;
+
+  const email = document.createElement("p");
+  email.textContent = `Email: ${doctor.email || ""}`;
+
+  const availability = document.createElement("p");
+  const availText = Array.isArray(doctor.availability)
+    ? doctor.availability.join(", ")
+    : (doctor.availability || "");
+  availability.textContent = `Availability: ${availText}`;
+
+  infoDiv.appendChild(name);
+  infoDiv.appendChild(specialization);
+  infoDiv.appendChild(email);
+  infoDiv.appendChild(availability);
+
+  const actionsDiv = document.createElement("div");
+  actionsDiv.classList.add("card-actions");
+
+  if (role === "admin") {
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.textContent = "Delete";
+    removeBtn.addEventListener("click", async () => {
+      const confirmed = confirm(`Are you sure you want to delete ${doctor.name}?`);
+      if (!confirmed) return;
+
+      const token = localStorage.getItem("token");
+      try {
+        await deleteDoctor(doctor.id, token);
+        card.remove();
+      } catch (error) {
+        console.error("Error deleting doctor:", error);
+        alert("Failed to delete doctor.");
+      }
+    });
+    actionsDiv.appendChild(removeBtn);
+  } else if (role === "patient") {
+    const bookNow = document.createElement("button");
+    bookNow.type = "button";
+    bookNow.textContent = "Book Now";
+    bookNow.addEventListener("click", () => {
+      alert("Patient needs to login first.");
+    });
+    actionsDiv.appendChild(bookNow);
+  } else if (role === "loggedPatient") {
+    const bookNow = document.createElement("button");
+    bookNow.type = "button";
+    bookNow.textContent = "Book Now";
+    bookNow.addEventListener("click", async (e) => {
+      const token = localStorage.getItem("token");
+      const patientData = await getPatientData(token);
+      if (typeof showBookingOverlay === "function") {
+        showBookingOverlay(e, doctor, patientData);
+      }
+    });
+    actionsDiv.appendChild(bookNow);
+  }
+
+  card.appendChild(infoDiv);
+  card.appendChild(actionsDiv);
+
+  return card;
+}

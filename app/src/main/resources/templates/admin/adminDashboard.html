@@ -107,3 +107,69 @@ with search, filter, and modal functionality.
 
  -->
 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="icon" th:href="@{/assets/images/logo/logo.png}" type="image/png" />
+  <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}" />
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}" />
+  <script th:src="@{/js/render.js}" defer></script>
+  <script th:src="@{/js/util.js}" defer></script>
+  <script th:src="@{/js/components/header.js}" defer></script>
+  <script th:src="@{/js/components/footer.js}" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="wrapper">
+      <div id="header"></div>
+
+      <main class="main-content">
+        <div class="controls-bar">
+          <input
+            type="text"
+            id="searchBar"
+            class="search-input"
+            placeholder="search by doctor name"
+          />
+
+          <div class="filters">
+            <select id="sortTime" class="filter-select" aria-label="Sort by time">
+              <option value="">Sort by Time</option>
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+              <option value="asc">Earliest First</option>
+              <option value="desc">Latest First</option>
+            </select>
+
+            <select id="filterSpecialty" class="filter-select" aria-label="Filter by specialty">
+              <option value="">All Specialties</option>
+              <option value="Cardiologist">Cardiologist</option>
+              <option value="Neurologist">Neurologist</option>
+              <option value="Orthopedist">Orthopedist</option>
+              <option value="Pediatrician">Pediatrician</option>
+              <option value="Dermatologist">Dermatologist</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="content" class="doctor-cards-container"></div>
+      </main>
+
+      <div id="footer"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/adminDashboard.js" defer></script>
+  <script type="module" src="/js/components/doctorCard.js" defer></script>
+</body>
+</html>
