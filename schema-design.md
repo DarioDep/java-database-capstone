@@ -90,3 +90,7 @@ MongoDB is used for `prescriptions` because clinical prescriptions contain varia
   ],
   "instructions": "Monitor blood pressure daily and schedule a follow-up in 4 weeks."
 }
+### Design Justification
+
+- **Hybrid split (MySQL + MongoDB):** Relational constraints in MySQL prevent orphan bookings and enforce unique emails/usernames across core entities (`admins`, `doctors`, `patients`, `appointments`), while MongoDB stores flexible prescription documents with nested `patient`/`doctor` snapshots and a `medications` array.
+- **Referencing vs. embedding in MongoDB:** `appointmentId` links back to the relational appointment record, while `medications` is embedded as an array because medications belong directly to a single prescription and are read together during a visit.
