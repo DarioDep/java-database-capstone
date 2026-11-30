@@ -48,7 +48,7 @@ public class Service {
         this.patientService = patientService;
     }
 
-    public ResponseEntity> validateToken(String token, String user) {
+    public ResponseEntity<Map<String, String>> validateToken(String token, String user) {
         Map<String, String> response = new HashMap<>();
         try {
             boolean valid = tokenService != null && tokenService.validateToken(token, user);
@@ -65,7 +65,7 @@ public class Service {
         }
     }
 
-    public ResponseEntity> validateAdmin(Admin receivedAdmin) {
+    public ResponseEntity<Map<String, String>> validateAdmin(Admin receivedAdmin) {
         Map<String, String> response = new HashMap<>();
         try {
             if (receivedAdmin == null || receivedAdmin.getUsername() == null || receivedAdmin.getPassword() == null) {
@@ -163,7 +163,7 @@ public class Service {
         return existing == null;
     }
 
-    public ResponseEntity> validatePatientLogin(Login login) {
+    public ResponseEntity<Map<String, String>> validatePatientLogin(Login login) {
         Map<String, String> response = new HashMap<>();
         try {
             if (login == null) {
@@ -195,7 +195,7 @@ public class Service {
         }
     }
 
-    public ResponseEntity> filterPatient(String condition, String name, String token) {
+    public ResponseEntity<Map<String, Object>> filterPatient(String condition, String name, String token) {
         Map<String, Object> response = new HashMap<>();
         try {
             String email = tokenService != null ? tokenService.extractEmail(token) : null;

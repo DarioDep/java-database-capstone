@@ -20,7 +20,7 @@ public class AdminController {
     }
 
     @PostMapping
-    public ResponseEntity> adminLogin(@RequestBody Admin admin) {
+    public ResponseEntity<Map<String, String>> adminLogin(@RequestBody Admin admin) {
         return service.validateAdmin(admin);
     }
 }

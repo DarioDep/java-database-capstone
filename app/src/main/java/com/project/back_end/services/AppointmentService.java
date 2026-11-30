@@ -52,7 +52,7 @@ public class AppointmentService {
     }
 
     @Transactional
-    public ResponseEntity> updateAppointment(Appointment appointment) {
+    public ResponseEntity<Map<String, String>> updateAppointment(Appointment appointment) {
         Map<String, String> response = new HashMap<>();
         try {
             if (appointment == null || appointment.getId() == null) {
@@ -119,7 +119,7 @@ public class AppointmentService {
     }
 
     @Transactional
-    public ResponseEntity> cancelAppointment(long id, String token) {
+    public ResponseEntity<Map<String, String>> cancelAppointment(long id, String token) {
         Map<String, String> response = new HashMap<>();
         try {
             Optional<Appointment> appointmentOpt = appointmentRepository.findById(id);
@@ -195,7 +195,7 @@ public class AppointmentService {
     }
 
     @Transactional
-    public ResponseEntity> changeStatus(Long id, int status) {
+    public ResponseEntity<Map<String, String>> changeStatus(Long id, int status) {
         Map<String, String> response = new HashMap<>();
         Optional<Appointment> appointmentOpt = appointmentRepository.findById(id);
         if (appointmentOpt.isEmpty()) {

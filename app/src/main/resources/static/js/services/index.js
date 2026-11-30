@@ -62,21 +62,25 @@ import { API_BASE_URL } from "../config/config.js";
 const ADMIN_API = API_BASE_URL + "/admin";
 const DOCTOR_API = API_BASE_URL + "/doctor/login";
 
-window.onload = function () {
-  const adminBtn = document.getElementById("adminLogin");
+function attachRoleHandlers() {
+  const adminBtn = document.getElementById("adminLogin") || document.getElementById("adminBtn");
   if (adminBtn) {
     adminBtn.addEventListener("click", () => {
-      openModal("adminLogin");
+      if (window.openModal) window.openModal("adminLogin");
     });
   }
-
-  const doctorBtn = document.getElementById("doctorLogin");
+  const doctorBtn = document.getElementById("doctorLogin") || document.getElementById("doctorBtn");
   if (doctorBtn) {
     doctorBtn.addEventListener("click", () => {
-      openModal("doctorLogin");
+      if (window.openModal) window.openModal("doctorLogin");
     });
   }
-};
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", attachRoleHandlers);
+} else {
+  attachRoleHandlers();
+}
 
 window.adminLoginHandler = async function () {
   try {

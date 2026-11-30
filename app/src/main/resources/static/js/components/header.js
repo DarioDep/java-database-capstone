@@ -189,9 +189,7 @@ function attachHeaderButtonListeners() {
   const addDocBtn = document.getElementById("addDocBtn");
   if (addDocBtn) {
     addDocBtn.addEventListener("click", () => {
-      if (typeof openModal === "function") {
-        openModal("addDoctor");
-      }
+      if (window.openModal) { window.openModal("addDoctor"); }
     });
   }
 
@@ -205,18 +203,14 @@ function attachHeaderButtonListeners() {
   const patientLoginBtn = document.getElementById("patientLoginBtn");
   if (patientLoginBtn) {
     patientLoginBtn.addEventListener("click", () => {
-      if (typeof openModal === "function") {
-        openModal("patientLogin");
-      }
+      if (window.openModal) { window.openModal("patientLogin"); }
     });
   }
 
   const patientSignupBtn = document.getElementById("patientSignupBtn");
   if (patientSignupBtn) {
     patientSignupBtn.addEventListener("click", () => {
-      if (typeof openModal === "function") {
-        openModal("patientSignup");
-      }
+      if (window.openModal) { window.openModal("patientSignup"); }
     });
   }
 

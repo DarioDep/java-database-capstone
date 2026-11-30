@@ -32,14 +32,14 @@ public class DoctorController {
     }
 
     @GetMapping("/availability/{user}/{doctorId}/{date}/{token}")
-    public ResponseEntity> getDoctorAvailability(
+    public ResponseEntity<Map<String, Object>> getDoctorAvailability(
             @PathVariable String user,
             @PathVariable Long doctorId,
             @PathVariable LocalDate date,
             @PathVariable String token) {
         Map<String, Object> response = new HashMap<>();
 
-        ResponseEntity> tokenValidation = service.validateToken(token, user);
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, user);
         if (!tokenValidation.getStatusCode().is2xxSuccessful()) {
             Map<String, String> body = tokenValidation.getBody();
             response.put("message", body != null && body.get("message") != null
@@ -54,19 +54,19 @@ public class DoctorController {
     }
 
     @GetMapping
-    public ResponseEntity> getDoctors() {
+    public ResponseEntity<Map<String, Object>> getDoctors() {
         Map<String, Object> response = new HashMap<>();
         response.put("doctors", doctorService.getDoctors());
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/{token}")
-    public ResponseEntity> saveDoctor(
+    public ResponseEntity<Map<String, String>> saveDoctor(
             @PathVariable String token,
             @RequestBody Doctor doctor) {
         Map<String, String> response = new HashMap<>();
 
-        ResponseEntity> tokenValidation = service.validateToken(token, "admin");
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "admin");
         if (!tokenValidation.getStatusCode().is2xxSuccessful()) {
             return ResponseEntity.status(tokenValidation.getStatusCode())
                     .body(tokenValidation.getBody() != null ? tokenValidation.getBody() : response);
@@ -87,17 +87,17 @@ public class DoctorController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity> doctorLogin(@RequestBody Login login) {
+    public ResponseEntity<Map<String, String>> doctorLogin(@RequestBody Login login) {
         return doctorService.validateDoctor(login);
     }
 
     @PutMapping("/{token}")
-    public ResponseEntity> updateDoctor(
+    public ResponseEntity<Map<String, String>> updateDoctor(
             @PathVariable String token,
             @RequestBody Doctor doctor) {
         Map<String, String> response = new HashMap<>();
 
-        ResponseEntity> tokenValidation = service.validateToken(token, "admin");
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "admin");
         if (!tokenValidation.getStatusCode().is2xxSuccessful()) {
             return ResponseEntity.status(tokenValidation.getStatusCode())
                     .body(tokenValidation.getBody() != null ? tokenValidation.getBody() : response);
@@ -118,12 +118,12 @@ public class DoctorController {
     }
 
     @DeleteMapping("/{id}/{token}")
-    public ResponseEntity> deleteDoctor(
+    public ResponseEntity<Map<String, String>> deleteDoctor(
             @PathVariable long id,
             @PathVariable String token) {
         Map<String, String> response = new HashMap<>();
 
-        ResponseEntity> tokenValidation = service.validateToken(token, "admin");
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "admin");
         if (!tokenValidation.getStatusCode().is2xxSuccessful()) {
             return ResponseEntity.status(tokenValidation.getStatusCode())
                     .body(tokenValidation.getBody() != null ? tokenValidation.getBody() : response);
@@ -144,7 +144,7 @@ public class DoctorController {
     }
 
     @GetMapping("/filter/{name}/{time}/{speciality}")
-    public ResponseEntity> filterDoctors(
+    public ResponseEntity<Map<String, Object>> filterDoctors(
             @PathVariable String name,
             @PathVariable String time,
             @PathVariable String speciality) {

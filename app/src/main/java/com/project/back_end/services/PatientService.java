@@ -50,7 +50,7 @@ public class PatientService {
     }
 
     @Transactional(readOnly = true)
-    public ResponseEntity> getPatientAppointment(Long id, String token) {
+    public ResponseEntity<Map<String, Object>> getPatientAppointment(Long id, String token) {
         Map<String, Object> response = new HashMap<>();
         try {
             if (id == null) {
@@ -83,7 +83,7 @@ public class PatientService {
     }
 
     @Transactional(readOnly = true)
-    public ResponseEntity> filterByCondition(String condition, Long id) {
+    public ResponseEntity<Map<String, Object>> filterByCondition(String condition, Long id) {
         Map<String, Object> response = new HashMap<>();
         try {
             if (id == null) {
@@ -110,7 +110,7 @@ public class PatientService {
     }
 
     @Transactional(readOnly = true)
-    public ResponseEntity> filterByDoctor(String name, Long patientId) {
+    public ResponseEntity<Map<String, Object>> filterByDoctor(String name, Long patientId) {
         Map<String, Object> response = new HashMap<>();
         try {
             if (patientId == null) {
@@ -132,7 +132,7 @@ public class PatientService {
     }
 
     @Transactional(readOnly = true)
-    public ResponseEntity> filterByDoctorAndCondition(
+    public ResponseEntity<Map<String, Object>> filterByDoctorAndCondition(
             String condition, String name, long patientId) {
         Map<String, Object> response = new HashMap<>();
         try {
@@ -161,7 +161,7 @@ public class PatientService {
     }
 
     @Transactional(readOnly = true)
-    public ResponseEntity> getPatientDetails(String token) {
+    public ResponseEntity<Map<String, Object>> getPatientDetails(String token) {
         Map<String, Object> response = new HashMap<>();
         try {
             String email = tokenService != null ? tokenService.extractEmail(token) : null;

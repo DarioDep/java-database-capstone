@@ -3,6 +3,7 @@ package com.project.back_end.mvc;
 import com.project.back_end.services.Service;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,8 +16,8 @@ public class DashboardController {
 
     @GetMapping("/adminDashboard/{token}")
     public String adminDashboard(@PathVariable("token") String token) {
-        Map<String, Object> validationResult = service.validateToken(token, "admin");
-        if (validationResult == null || validationResult.isEmpty()) {
+        ResponseEntity<Map<String, String>> r = service.validateToken(token, "admin");
+        if (r != null && r.getStatusCode().is2xxSuccessful()) {
             return "admin/adminDashboard";
         }
         return "redirect:/";
@@ -24,8 +25,8 @@ public class DashboardController {
 
     @GetMapping("/doctorDashboard/{token}")
     public String doctorDashboard(@PathVariable("token") String token) {
-        Map<String, Object> validationResult = service.validateToken(token, "doctor");
-        if (validationResult == null || validationResult.isEmpty()) {
+        ResponseEntity<Map<String, String>> r = service.validateToken(token, "doctor");
+        if (r != null && r.getStatusCode().is2xxSuccessful()) {
             return "doctor/doctorDashboard";
         }
         return "redirect:/";
