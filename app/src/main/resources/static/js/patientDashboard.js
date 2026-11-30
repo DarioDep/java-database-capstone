@@ -82,11 +82,11 @@ export async function filterDoctorsOnChange() {
 }
 
 window.signupPatient = async function () {
-  const name = document.getElementById("signupName")?.value.trim() || "";
-  const email = document.getElementById("signupEmail")?.value.trim() || "";
-  const password = document.getElementById("signupPassword")?.value || "";
-  const phone = document.getElementById("signupPhone")?.value.trim() || "";
-  const address = document.getElementById("signupAddress")?.value.trim() || "";
+  const name = (document.getElementById("signupName") || document.getElementById("name"))?.value.trim() || "";
+  const email = (document.getElementById("signupEmail") || document.getElementById("email"))?.value.trim() || "";
+  const password = (document.getElementById("signupPassword") || document.getElementById("password"))?.value || "";
+  const phone = (document.getElementById("signupPhone") || document.getElementById("phone"))?.value.trim() || "";
+  const address = (document.getElementById("signupAddress") || document.getElementById("address"))?.value.trim() || "";
 
   const patientData = { name, email, password, phone, address };
 
@@ -113,8 +113,8 @@ window.signupPatient = async function () {
 };
 
 window.loginPatient = async function () {
-  const email = document.getElementById("loginEmail")?.value.trim() || "";
-  const password = document.getElementById("loginPassword")?.value || "";
+  const email = (document.getElementById("loginEmail") || document.getElementById("email"))?.value.trim() || "";
+  const password = (document.getElementById("loginPassword") || document.getElementById("password"))?.value || "";
 
   try {
     const response = await patientLogin({ email, password });

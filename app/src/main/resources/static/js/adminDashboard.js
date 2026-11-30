@@ -161,10 +161,10 @@ window.adminAddDoctor = async function (event) {
   }
 
   const name = document.getElementById("doctorName")?.value.trim() || "";
-  const specialty = document.getElementById("doctorSpecialty")?.value.trim() || "";
+  const specialty = (document.getElementById("specialization") || document.getElementById("doctorSpecialty"))?.value.trim() || "";
   const email = document.getElementById("doctorEmail")?.value.trim() || "";
   const password = document.getElementById("doctorPassword")?.value || "";
-  const phone = document.getElementById("doctorPhone")?.value.trim() || "";
+  const phone = (document.getElementById("doctorPhone")?.value.trim() || "").replace(/\D/g, "");
   const availabilityTime = document.getElementById("doctorAvailability")?.value.trim() || "";
 
   const availabilityCheckboxes = Array.from(
