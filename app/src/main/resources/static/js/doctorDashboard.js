@@ -121,8 +121,13 @@ export async function loadAppointments() {
     }
 
     appointments.forEach((appointment) => {
-      const patient = appointment.patient || appointment;
-      const row = createPatientRow(patient, appointment);
+      const patient = appointment.patient || {
+        id: appointment.patientId ?? appointment.id,
+        name: appointment.patientName || appointment.name || "Unknown",
+        phone: appointment.patientPhone || appointment.phone || "",
+        email: appointment.patientEmail || appointment.email || ""
+      };
+      const row = createPatientRow(patient, appointment.id, appointment.doctorId);
       tableBody.appendChild(row);
     });
   } catch (error) {

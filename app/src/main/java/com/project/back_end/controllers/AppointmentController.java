@@ -33,7 +33,8 @@ public class AppointmentController {
             err.put("message", tv.getBody() != null ? tv.getBody().get("message") : "Invalid token");
             return ResponseEntity.status(tv.getStatusCode()).body(err);
         }
-        return ResponseEntity.ok(appointmentService.getAppointment(patientName, date, token));
+        String clean = ("null".equalsIgnoreCase(patientName) || "all".equalsIgnoreCase(patientName)) ? null : patientName;
+        return ResponseEntity.ok(appointmentService.getAppointment(clean, date, token));
     }
 
     @PostMapping("/{token}")
