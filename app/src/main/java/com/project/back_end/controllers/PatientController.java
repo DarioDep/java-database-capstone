@@ -66,11 +66,13 @@ public class PatientController {
         return service.validatePatientLogin(login);
     }
 
-    @GetMapping("/{id}/{token}")
+    @GetMapping({"/{id}/{user}/{token}", "/{id}/{token}"})
     public ResponseEntity<Map<String, Object>> getPatientAppointment(
             @PathVariable Long id,
+            @PathVariable(required = false) String user,
             @PathVariable String token) {
-        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "patient");
+        String role = (user != null && !user.isBlank()) ? user : "patient";
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, role);
         if (!tokenValidation.getStatusCode().is2xxSuccessful()) {
             Map<String, Object> errorResponse = new HashMap<>();
             Map<String, String> body = tokenValidation.getBody();
